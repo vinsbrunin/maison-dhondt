@@ -73,6 +73,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 .soir{background:var(--laque2);color:#fff}.soir .w{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,340px);gap:32px clamp(28px,6vw,90px);align-items:center;padding-block:clamp(36px,6vw,72px)}
 .soir time{font:300 clamp(96px,14vw,170px)/.8 Josefin,sans-serif;color:#e3c48c;padding-top:.1em}.soir time span{display:block;font:500 19px/1.4 Source,sans-serif;color:#fff;margin-top:14px}
 .soir .t{display:grid;gap:16px;justify-items:start}.soir p{color:#f3e4e2}
+.wa{background:var(--pale)}.wa .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-block:40px}.wa h2{margin-bottom:8px}
 .duoc{display:flex;gap:12px}.duoc img{flex:1;width:0;height:300px;object-fit:contain;background:#fff;padding:14px}
 @media(max-width:900px){.soir .w{grid-template-columns:minmax(0,1fr)}.duoc img{height:220px}}
 </style>
@@ -84,6 +85,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 </div><div class="vit" id="vit"></div></div></div>
 <div class="nv w"><div class="tete"><h2>Nouvelles arrivées</h2><div class="fl"><button id="gauche" aria-label="Précédent">‹</button><button id="droite" aria-label="Suivant">›</button></div></div><div class="rail" id="rail" tabindex="0" aria-label="Nouveaux cigares"></div></div>
 <div class="soir" id="soir"></div>
+<div class="wa" id="wa" hidden><div class="w"><div><h2>Le groupe WhatsApp</h2><p>Suivez la vie de la Maison et échangez avec les autres amateurs.</p></div><a class="btn" data-wa target="_blank" rel="noopener">Rejoindre le groupe</a></div></div>
 <div class="nv w"><div class="tete"><h2>Derniers accessoires</h2><a href="#accessoires">Tous les accessoires</a></div><div class="rail" id="rail2" tabindex="0" aria-label="Nouveaux accessoires"></div></div>
 </section>
 
@@ -160,7 +162,7 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 <div class="w page"><h1 style="margin-bottom:32px">La Maison</h1><div class="ma">
 <div><h2>Horaires</h2><table class="ho" id="ho"></table></div>
 <div><h2>Nous trouver</h2><p>77 Grand Route, 7530 Gaurain-Ramecroix<br>Derrière les Vins Brunin-Guillier, à 10 minutes de Tournai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Maison+Dhondt+77+Grand+Route+7530+Gaurain-Ramecroix" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
-<div class="li2"><a href="tel:+3269546139">+32 69 54 61 39</a><a href="mailto:cigares@vinsbrunin.com">cigares@vinsbrunin.com</a><a href="https://www.facebook.com/maisondhondt" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/jesaispourquoijevaischezdhondt" target="_blank" rel="noopener">Instagram</a></div></div></div></div>
+<div class="li2"><a data-wa hidden target="_blank" rel="noopener">Groupe WhatsApp de la Maison</a><a href="tel:+3269546139">+32 69 54 61 39</a><a href="mailto:cigares@vinsbrunin.com">cigares@vinsbrunin.com</a><a href="https://www.facebook.com/maisondhondt" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/jesaispourquoijevaischezdhondt" target="_blank" rel="noopener">Instagram</a></div></div></div></div>
 <div class="bord"><div class="w"><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui à Gaurain-Ramecroix, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div></div>
 </section>
 </main>
@@ -198,6 +200,7 @@ $('ho').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===jr?'auj':''}"><td>${J
 
 const montrer=({cigares:C,accessoires:A,agenda:E,infos:I})=>{
 document.querySelectorAll('.maj').forEach(e=>e.textContent=I.maj);
+if(/^https:\/\/chat\.whatsapp\.com\//.test(I.whatsapp||'')){document.querySelectorAll('[data-wa]').forEach(a=>{a.href=I.whatsapp;a.hidden=false});$('wa').hidden=false}
 const par=Object.fromEntries(C.map(x=>[x.id,x]));let sel=new Set((mem.get('sel2')||[]).filter(i=>par[i]));
 const im=x=>x.i?`<img data-p="${x.id}" alt="">`:`<span class="vide">${esc(x.m)}</span>`;
 const qt=x=>typeof x.q==='number'?(x.q>1?x.q+' pièces':''):x.q;

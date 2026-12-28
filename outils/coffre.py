@@ -10,11 +10,19 @@ a=AESGCM(base64.urlsafe_b64decode(cle+'=='))
 N=('cigares','accessoires','agenda','infos')
 if act=='fermer':
     os.makedirs(C,exist_ok=True)
-    for f in glob.glob(C+'/*.bin'):os.remove(f)
+    faits=set()
     def w(n,b):
+        faits.add(n);p=f'{C}/{n}.bin'
+        if os.path.exists(p):  # inchangé : on garde le fichier tel quel
+            o=open(p,'rb').read()
+            try:
+                if a.decrypt(o[:12],o[12:],None)==b:return
+            except Exception:pass
         iv=os.urandom(12);open(f'{C}/{n}.bin','wb').write(iv+a.encrypt(iv,b,None))
     w('catalogue',json.dumps({k:json.load(open(f'{src}/{k}.json',encoding='utf-8')) for k in N},ensure_ascii=False,separators=(',',':')).encode())
     for f in glob.glob(src+'/cig/*.webp'):w(os.path.basename(f)[:-5],open(f,'rb').read())
+    for f in glob.glob(C+'/*.bin'):
+        if os.path.basename(f)[:-4] not in faits:os.remove(f)
 else:
     os.makedirs(src+'/cig',exist_ok=True)
     for f in glob.glob(C+'/*.bin'):
