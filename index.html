@@ -144,6 +144,7 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 <section data-v="agenda">
 <style>
 img[data-p]:not([src]){visibility:hidden}
+.su{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-top:3px solid #000}.su div{padding:18px 12px 18px 0;border-bottom:1px solid var(--trait)}.su b{display:block;font:300 30px/1.1 Josefin,sans-serif}@media(max-width:700px){.su{grid-template-columns:minmax(0,1fr)}}
 .ban{display:block;width:100%;aspect-ratio:1920/345;object-fit:cover}@media(max-width:700px){.ban{aspect-ratio:5/2;object-position:35% 50%}}
 .ev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--trait)}
 .ev .g{background:var(--laque);color:#fff;padding:clamp(28px,4vw,52px);display:grid;gap:18px;align-content:start}
@@ -152,7 +153,7 @@ img[data-p]:not([src]){visibility:hidden}
 .ev .cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.ev .pr{font:300 34px/1.1 Josefin,sans-serif;color:var(--laque);margin-bottom:6px}
 @media(max-width:820px){.ev{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="w page"><h1>Agenda</h1><p style="margin-bottom:26px">Les soirées cigares de la Maison Dhondt.</p><div id="el"></div></div>
+<div class="w page"><h1>Agenda</h1><p style="margin-bottom:26px">Les soirées cigares de la Maison Dhondt, le dernier jeudi de chaque mois.</p><div id="el"></div><div id="suite"></div></div>
 </section>
 
 <section data-v="maison">
@@ -161,12 +162,14 @@ img[data-p]:not([src]){visibility:hidden}
 .ma>div{display:grid;gap:14px;align-content:start;justify-items:start}
 .ho{width:100%;border-collapse:collapse}.ho td{padding:10px 0;border-bottom:1px solid var(--trait);vertical-align:top}.ho td:last-child{text-align:right;font-variant-numeric:tabular-nums}.ho .auj td{font-weight:700;color:var(--laque)}
 .li2{display:grid;width:100%}.li2 a{padding:13px 0;border-bottom:1px solid var(--trait)}
-.bord{background:var(--laque);color:#fff}.bord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.bord>div{padding:clamp(36px,6vw,80px) clamp(20px,5vw,72px) clamp(36px,6vw,80px) max(20px,calc((100vw - 1240px)/2 + 20px));display:grid;gap:18px;justify-items:start;align-content:center}.bord>img{width:100%;max-width:640px;justify-self:center;padding:32px 20px;mix-blend-mode:lighten}@media(max-width:760px){.bord{grid-template-columns:minmax(0,1fr)}.bord>img{order:-1;padding:28px 20px 0}}
+.bord{background:var(--laque);color:#fff}.ger{background:var(--pale)}.ger .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,6vw,90px);padding-block:clamp(40px,6vw,80px)}.ger blockquote{margin:22px 0 0;font:300 clamp(28px,3.4vw,40px)/1.15 Josefin,sans-serif;text-wrap:balance}.ger .x{display:grid;gap:16px;justify-items:start}.ger h2+p{margin-top:8px}@media(max-width:760px){.ger .w{grid-template-columns:minmax(0,1fr)}}
+.bord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.bord>div{padding:clamp(36px,6vw,80px) clamp(20px,5vw,72px) clamp(36px,6vw,80px) max(20px,calc((100vw - 1240px)/2 + 20px));display:grid;gap:18px;justify-items:start;align-content:center}.bord>img{width:100%;max-width:640px;justify-self:center;padding:32px 20px;mix-blend-mode:lighten}@media(max-width:760px){.bord{grid-template-columns:minmax(0,1fr)}.bord>img{order:-1;padding:28px 20px 0}}
 </style>
 <div class="w page"><h1 style="margin-bottom:32px">La Maison</h1><div class="ma">
 <div><h2>Horaires</h2><table class="ho" id="ho"></table></div>
 <div><h2>Nous trouver</h2><p>77 Grand Route, 7530 Gaurain-Ramecroix<br>Derrière les Vins Brunin-Guillier, à 10 minutes du centre de Tournai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Maison+Dhondt+77+Grand+Route+7530+Gaurain-Ramecroix" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
 <div class="li2"><a data-wa hidden target="_blank" rel="noopener">WhatsApp : arrivées cubaines et nouveautés</a><a href="tel:+3269546139">+32 69 54 61 39</a><a href="mailto:cigares@vinsbrunin.com">cigares@vinsbrunin.com</a><a href="https://www.facebook.com/maisondhondt" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/jesaispourquoijevaischezdhondt" target="_blank" rel="noopener">Instagram</a></div></div></div></div>
+<div class="ger" id="ger" hidden></div>
 <div class="bord"><div><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui aux portes de la ville, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div><img data-p="embleme" alt="Dhondt, depuis 1998"></div>
 </section>
 </main>
@@ -250,6 +253,9 @@ $('ac').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.textContent;n
 const loc=d=>{const[a,b,c]=d.split('-');return new Date(a,b-1,c)},auj=new Date(bx.getFullYear(),bx.getMonth(),bx.getDate());
 const EV=E.evenements.filter(e=>loc(e.date)>=auj).sort((a,b)=>a.date<b.date?-1:1),fd=(d,o)=>loc(d).toLocaleDateString('fr-BE',o);
 $('el').innerHTML=EV.map(e=>`${e.image?`<img class="ban" data-p="${esc(e.image)}" alt="">`:''}<article class="ev"><div class="g"><time datetime="${esc(e.date)}">${loc(e.date).getDate()}</time><h2>${esc(e.titre)}</h2><p>${fd(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${esc(e.heure)}<br>${esc(e.lieu)}</p><p>${esc(e.intro)}</p></div><div class="d"><div><h3>Les deux cigares</h3><div class="cc">${e.cigares.map(i=>par[i]?cc(par[i]):'').join('')}</div></div><div><h3>Le menu</h3><table class="tk">${e.menu.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join('')}</table></div><div><div class="pr">${esc(e.prix)}</div><p>${esc(e.compris)}</p><p style="margin-top:8px">${esc(e.note)}</p></div><div><h3>Réserver</h3><p>${esc(e.resa)}</p><p style="margin:14px 0"><a class="btn" href="mailto:${esc(e.mail)}?subject=${encodeURIComponent(e.titre+' du '+fd(e.date,{day:'numeric',month:'long',year:'numeric'}))}">Écrire à ${esc(e.mail)}</a></p><p class="note" style="margin:0">${esc(e.signe)}</p></div></div></article>`).join('')||'<p>La prochaine soirée sera annoncée ici.</p>';
+if(E.recurrence==='dernier-jeudi'){const pris=new Set(E.evenements.map(e=>e.date)),base=EV.length?loc(EV.at(-1).date):auj,S=[];for(let k=0;S.length<3&&k<8;k++){const d=new Date(base.getFullYear(),base.getMonth()+k+1,0);d.setDate(d.getDate()-(d.getDay()+3)%7);const i=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(d>base&&!pris.has(i))S.push(i)}
+$('suite').innerHTML='<h2 style="margin-top:52px">Les jeudis suivants</h2><div class="su">'+S.map(i=>`<div><b>${fd(i,{day:'numeric',month:'long',year:'numeric'})}</b>Thème à venir</div>`).join('')+'</div>'}
+if(I.gerant){const g=I.gerant;$('ger').hidden=false;$('ger').innerHTML=`<div class="w"><div><h2>${esc(g.nom)}</h2><p>${esc(g.role)}</p><blockquote>« ${esc(g.cite)} »</blockquote></div><div class="x">${g.texte.map(t=>`<p>${esc(t)}</p>`).join('')}<a class="btn" href="#agenda">Voir les soirées cigares</a></div></div>`}
 const n=EV[0];$('soir').hidden=!n;if(n)$('soir').innerHTML=`<div class="w"><time>${loc(n.date).getDate()}<span>${fd(n.date,{month:'long',year:'numeric'})}, ${esc(n.heure)}</span></time><div class="t"><h2>${esc(n.titre)}</h2><p>${esc(n.intro)}</p><p>${esc(n.prix)}, places limitées.</p><a class="btn l" href="#agenda">Voir le programme</a></div><div class="duoc">${n.cigares.map(i=>par[i]?im(par[i]):'').join('')}</div></div>`;
 poser()};
 
