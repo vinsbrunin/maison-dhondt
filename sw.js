@@ -1,5 +1,5 @@
 // Réseau d'abord : prix et agenda toujours à jour ; copie locale si hors ligne.
-const C='dhondt-2';
+const C='dhondt-3';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
