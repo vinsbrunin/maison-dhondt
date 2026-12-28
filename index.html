@@ -62,7 +62,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 .hero .t{padding:clamp(36px,7vw,96px) 32px clamp(36px,7vw,88px) 0;display:grid;gap:22px;align-content:center;justify-items:start}
 .hero p{font-size:19px;color:#e9dcc6}
 .etat{display:flex;gap:10px;align-items:center;font-size:17px;color:#fff}.etat i{width:10px;height:10px;border-radius:50%;background:var(--laiton)}.etat.non i{background:none;border:2px solid var(--laiton)}
-.vit{position:relative;min-height:min(74vh,660px)}.vit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.vit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:min(74vh,660px);border-top:3px solid #000}.vit a{position:relative;grid-column:span 2;background:linear-gradient(var(--lum),#f6eddd 38%,#e3d2b5);border-bottom:7px solid #000;box-shadow:inset 1px 0 #0002}.vit a:nth-child(-n+2){grid-column:span 3}.vit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:7%}
 @media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);padding:0}.hero .t{padding:34px 20px 30px}.vit{min-height:min(96vw,430px)}}
 .nv{padding-block:56px}.tete{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
 .fl{display:flex;gap:8px}.fl button{width:46px;height:46px;border:1px solid #000;background:none;font-size:20px}
@@ -159,13 +159,13 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 .ma>div{display:grid;gap:14px;align-content:start;justify-items:start}
 .ho{width:100%;border-collapse:collapse}.ho td{padding:10px 0;border-bottom:1px solid var(--trait);vertical-align:top}.ho td:last-child{text-align:right;font-variant-numeric:tabular-nums}.ho .auj td{font-weight:700;color:var(--laque)}
 .li2{display:grid;width:100%}.li2 a{padding:13px 0;border-bottom:1px solid var(--trait)}
-.bord{background:var(--laque);color:#fff}.bord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bord>div{padding:clamp(36px,6vw,80px) clamp(20px,5vw,72px) clamp(36px,6vw,80px) max(20px,calc((100vw - 1240px)/2 + 20px));display:grid;gap:18px;justify-items:start;align-content:center}.bord>img{width:100%;height:100%;min-height:340px;object-fit:cover}@media(max-width:760px){.bord{grid-template-columns:minmax(0,1fr)}.bord>img{height:auto;min-height:0;aspect-ratio:16/10;order:-1}}
+.bord{background:var(--laque);color:#fff}.bord{display:grid}.bord>div{padding:clamp(36px,6vw,80px) clamp(20px,5vw,72px) clamp(36px,6vw,80px) max(20px,calc((100vw - 1240px)/2 + 20px));display:grid;gap:18px;justify-items:start;align-content:center}.bord>img{width:100%;height:100%;min-height:340px;object-fit:cover}@media(max-width:760px){.bord{grid-template-columns:minmax(0,1fr)}.bord>img{height:auto;min-height:0;aspect-ratio:16/10;order:-1}}
 </style>
 <div class="w page"><h1 style="margin-bottom:32px">La Maison</h1><div class="ma">
 <div><h2>Horaires</h2><table class="ho" id="ho"></table></div>
 <div><h2>Nous trouver</h2><p>77 Grand Route, 7530 Gaurain-Ramecroix<br>Derrière les Vins Brunin-Guillier, à 10 minutes de Tournai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Maison+Dhondt+77+Grand+Route+7530+Gaurain-Ramecroix" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
 <div class="li2"><a data-wa hidden target="_blank" rel="noopener">WhatsApp : arrivées cubaines et nouveautés</a><a href="tel:+3269546139">+32 69 54 61 39</a><a href="mailto:cigares@vinsbrunin.com">cigares@vinsbrunin.com</a><a href="https://www.facebook.com/maisondhondt" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/jesaispourquoijevaischezdhondt" target="_blank" rel="noopener">Instagram</a></div></div></div></div>
-<div class="bord"><div><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui à Gaurain-Ramecroix, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div><img data-p="fumoir" alt="Le fumoir de la Maison"></div>
+<div class="bord"><div><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui à Gaurain-Ramecroix, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div></div>
 </section>
 </main>
 <script>/*INLINE*/</script>
@@ -219,7 +219,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),u=e.t
 // Accueil
 const neuf=C.filter(x=>x.nv).sort((a,b)=>b.nv-a.nv);
 $('rail').innerHTML=neuf.filter(x=>x.i).slice(0,16).map(cc).join('');$('rail2').innerHTML=A.slice(0,14).map(ca).join('');
-$('vit').innerHTML='<img data-p="humidor" alt="L\u2019humidor de la Maison Dhondt">';
+$('vit').innerHTML=I.vitrine.map(v=>{const x=typeof v==='number'?par[v]:A.find(y=>y.u===v);return x?`<a href="#" ${typeof v==='number'?`data-c="${v}"`:`data-u="${esc(v)}"`} aria-label="${esc(x.n)}">${typeof v==='number'?im(x):`<img src="${img(x.i)}" alt="">`}</a>`:''}).join('');
 const pas=s=>$('rail').scrollBy({left:s*$('rail').clientWidth*.8,behavior:'smooth'});$('gauche').onclick=()=>pas(-1);$('droite').onclick=()=>pas(1);
 const opts=(a,t)=>`<option value="">${t}</option>`+[...new Set(a)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')).map(x=>`<option>${esc(x)}</option>`).join('');
 const puces=(id,l,v)=>$(id).innerHTML=l.map(c=>`<button aria-pressed="${c===v}">${esc(c)}</button>`).join('');
