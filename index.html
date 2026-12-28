@@ -62,8 +62,8 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 .hero .t{padding:clamp(36px,7vw,96px) 32px clamp(36px,7vw,88px) 0;display:grid;gap:22px;align-content:center;justify-items:start}
 .hero p{font-size:19px;color:#e9dcc6}
 .etat{display:flex;gap:10px;align-items:center;font-size:17px;color:#fff}.etat i{width:10px;height:10px;border-radius:50%;background:var(--laiton)}.etat.non i{background:none;border:2px solid var(--laiton)}
-.vit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:min(74vh,660px);border-top:3px solid #000}.vit a{position:relative;grid-column:span 2;background:linear-gradient(var(--lum),#f6eddd 38%,#e3d2b5);border-bottom:7px solid #000;box-shadow:inset 1px 0 #0002}.vit a:nth-child(-n+2){grid-column:span 3}.vit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:7%}
-@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);padding:0}.hero .t{padding:34px 20px 30px}.vit{min-height:min(96vw,430px)}}
+.vit{position:relative;min-height:min(74vh,640px)}.vit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);padding:0}.hero .t{padding:34px 20px 30px}.vit{min-height:0;aspect-ratio:772/550}}
 .nv{padding-block:56px}.tete{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
 .fl{display:flex;gap:8px}.fl button{width:46px;height:46px;border:1px solid #000;background:none;font-size:20px}
 .rail{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}.rail>*{flex:0 0 min(250px,64vw);scroll-snap-align:start}
@@ -143,6 +143,8 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 
 <section data-v="agenda">
 <style>
+img[data-p]:not([src]){visibility:hidden}
+.ban{display:block;width:100%;aspect-ratio:1920/345;object-fit:cover}@media(max-width:700px){.ban{aspect-ratio:5/2;object-position:35% 50%}}
 .ev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--trait)}
 .ev .g{background:var(--laque);color:#fff;padding:clamp(28px,4vw,52px);display:grid;gap:18px;align-content:start}
 .ev time{font:300 clamp(110px,15vw,180px)/.8 Josefin,sans-serif;color:#dcc6a2;padding-top:.1em}.ev h2{font-size:clamp(38px,5vw,56px)}
@@ -159,13 +161,13 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 .ma>div{display:grid;gap:14px;align-content:start;justify-items:start}
 .ho{width:100%;border-collapse:collapse}.ho td{padding:10px 0;border-bottom:1px solid var(--trait);vertical-align:top}.ho td:last-child{text-align:right;font-variant-numeric:tabular-nums}.ho .auj td{font-weight:700;color:var(--laque)}
 .li2{display:grid;width:100%}.li2 a{padding:13px 0;border-bottom:1px solid var(--trait)}
-.bord{background:var(--laque);color:#fff}.bord{display:grid}.bord>div{padding:clamp(36px,6vw,80px) clamp(20px,5vw,72px) clamp(36px,6vw,80px) max(20px,calc((100vw - 1240px)/2 + 20px));display:grid;gap:18px;justify-items:start;align-content:center}.bord>img{width:100%;height:100%;min-height:340px;object-fit:cover}@media(max-width:760px){.bord{grid-template-columns:minmax(0,1fr)}.bord>img{height:auto;min-height:0;aspect-ratio:16/10;order:-1}}
+.bord{background:var(--laque);color:#fff}.bord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.bord>div{padding:clamp(36px,6vw,80px) clamp(20px,5vw,72px) clamp(36px,6vw,80px) max(20px,calc((100vw - 1240px)/2 + 20px));display:grid;gap:18px;justify-items:start;align-content:center}.bord>img{width:100%;max-width:640px;justify-self:center;padding:32px 20px;mix-blend-mode:lighten}@media(max-width:760px){.bord{grid-template-columns:minmax(0,1fr)}.bord>img{order:-1;padding:28px 20px 0}}
 </style>
 <div class="w page"><h1 style="margin-bottom:32px">La Maison</h1><div class="ma">
 <div><h2>Horaires</h2><table class="ho" id="ho"></table></div>
 <div><h2>Nous trouver</h2><p>77 Grand Route, 7530 Gaurain-Ramecroix<br>Derrière les Vins Brunin-Guillier, à 10 minutes de Tournai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Maison+Dhondt+77+Grand+Route+7530+Gaurain-Ramecroix" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
 <div class="li2"><a data-wa hidden target="_blank" rel="noopener">WhatsApp : arrivées cubaines et nouveautés</a><a href="tel:+3269546139">+32 69 54 61 39</a><a href="mailto:cigares@vinsbrunin.com">cigares@vinsbrunin.com</a><a href="https://www.facebook.com/maisondhondt" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/jesaispourquoijevaischezdhondt" target="_blank" rel="noopener">Instagram</a></div></div></div></div>
-<div class="bord"><div><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui à Gaurain-Ramecroix, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div></div>
+<div class="bord"><div><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui à Gaurain-Ramecroix, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div><img data-p="embleme" alt="Dhondt, depuis 1998"></div>
 </section>
 </main>
 <script>/*INLINE*/</script>
@@ -219,7 +221,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),u=e.t
 // Accueil
 const neuf=C.filter(x=>x.nv).sort((a,b)=>b.nv-a.nv);
 $('rail').innerHTML=neuf.filter(x=>x.i).slice(0,16).map(cc).join('');$('rail2').innerHTML=A.slice(0,14).map(ca).join('');
-$('vit').innerHTML=I.vitrine.map(v=>{const x=typeof v==='number'?par[v]:A.find(y=>y.u===v);return x?`<a href="#" ${typeof v==='number'?`data-c="${v}"`:`data-u="${esc(v)}"`} aria-label="${esc(x.n)}">${typeof v==='number'?im(x):`<img src="${img(x.i)}" alt="">`}</a>`:''}).join('');
+$('vit').innerHTML='<img data-p="comptoir" alt="Le comptoir de la Maison Dhondt">';
 const pas=s=>$('rail').scrollBy({left:s*$('rail').clientWidth*.8,behavior:'smooth'});$('gauche').onclick=()=>pas(-1);$('droite').onclick=()=>pas(1);
 const opts=(a,t)=>`<option value="">${t}</option>`+[...new Set(a)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')).map(x=>`<option>${esc(x)}</option>`).join('');
 const puces=(id,l,v)=>$(id).innerHTML=l.map(c=>`<button aria-pressed="${c===v}">${esc(c)}</button>`).join('');
@@ -247,7 +249,7 @@ $('ac').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.textContent;n
 // Agenda
 const loc=d=>{const[a,b,c]=d.split('-');return new Date(a,b-1,c)},auj=new Date(bx.getFullYear(),bx.getMonth(),bx.getDate());
 const EV=E.evenements.filter(e=>loc(e.date)>=auj).sort((a,b)=>a.date<b.date?-1:1),fd=(d,o)=>loc(d).toLocaleDateString('fr-BE',o);
-$('el').innerHTML=EV.map(e=>`<article class="ev"><div class="g"><time datetime="${esc(e.date)}">${loc(e.date).getDate()}</time><h2>${esc(e.titre)}</h2><p>${fd(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${esc(e.heure)}<br>${esc(e.lieu)}</p><p>${esc(e.intro)}</p></div><div class="d"><div><h3>Les deux cigares</h3><div class="cc">${e.cigares.map(i=>par[i]?cc(par[i]):'').join('')}</div></div><div><h3>Le menu</h3><table class="tk">${e.menu.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join('')}</table></div><div><div class="pr">${esc(e.prix)}</div><p>${esc(e.compris)}</p><p style="margin-top:8px">${esc(e.note)}</p></div><div><h3>Réserver</h3><p>${esc(e.resa)}</p><p style="margin:14px 0"><a class="btn" href="mailto:${esc(e.mail)}?subject=${encodeURIComponent(e.titre+' du '+fd(e.date,{day:'numeric',month:'long',year:'numeric'}))}">Écrire à ${esc(e.mail)}</a></p><p class="note" style="margin:0">${esc(e.signe)}</p></div></div></article>`).join('')||'<p>La prochaine soirée sera annoncée ici.</p>';
+$('el').innerHTML=EV.map(e=>`${e.image?`<img class="ban" data-p="${esc(e.image)}" alt="">`:''}<article class="ev"><div class="g"><time datetime="${esc(e.date)}">${loc(e.date).getDate()}</time><h2>${esc(e.titre)}</h2><p>${fd(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${esc(e.heure)}<br>${esc(e.lieu)}</p><p>${esc(e.intro)}</p></div><div class="d"><div><h3>Les deux cigares</h3><div class="cc">${e.cigares.map(i=>par[i]?cc(par[i]):'').join('')}</div></div><div><h3>Le menu</h3><table class="tk">${e.menu.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join('')}</table></div><div><div class="pr">${esc(e.prix)}</div><p>${esc(e.compris)}</p><p style="margin-top:8px">${esc(e.note)}</p></div><div><h3>Réserver</h3><p>${esc(e.resa)}</p><p style="margin:14px 0"><a class="btn" href="mailto:${esc(e.mail)}?subject=${encodeURIComponent(e.titre+' du '+fd(e.date,{day:'numeric',month:'long',year:'numeric'}))}">Écrire à ${esc(e.mail)}</a></p><p class="note" style="margin:0">${esc(e.signe)}</p></div></div></article>`).join('')||'<p>La prochaine soirée sera annoncée ici.</p>';
 const n=EV[0];$('soir').hidden=!n;if(n)$('soir').innerHTML=`<div class="w"><time>${loc(n.date).getDate()}<span>${fd(n.date,{month:'long',year:'numeric'})}, ${esc(n.heure)}</span></time><div class="t"><h2>${esc(n.titre)}</h2><p>${esc(n.intro)}</p><p>${esc(n.prix)}, places limitées.</p><a class="btn l" href="#agenda">Voir le programme</a></div><div class="duoc">${n.cigares.map(i=>par[i]?im(par[i]):'').join('')}</div></div>`;
 poser()};
 
