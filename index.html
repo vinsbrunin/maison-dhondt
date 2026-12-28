@@ -75,7 +75,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 @media(max-width:900px){.soir .w{grid-template-columns:minmax(0,1fr)}.duoc img{height:220px}}
 </style>
 <div class="hero"><div class="w"><div class="t">
-<h1>La civette de Gaurain, dans votre poche</h1>
+<h1>La civette de Tournai, dans votre poche</h1>
 <p>L'humidor, les accessoires et les soirées de la Maison, chez vous ou au comptoir.</p>
 <div class="etat" id="etat"><i></i><span></span></div>
 <a class="btn l" href="#cigares">Entrer dans l'humidor</a>
@@ -165,9 +165,9 @@ img[data-p]:not([src]){visibility:hidden}
 </style>
 <div class="w page"><h1 style="margin-bottom:32px">La Maison</h1><div class="ma">
 <div><h2>Horaires</h2><table class="ho" id="ho"></table></div>
-<div><h2>Nous trouver</h2><p>77 Grand Route, 7530 Gaurain-Ramecroix<br>Derrière les Vins Brunin-Guillier, à 10 minutes de Tournai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Maison+Dhondt+77+Grand+Route+7530+Gaurain-Ramecroix" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
+<div><h2>Nous trouver</h2><p>77 Grand Route, 7530 Gaurain-Ramecroix<br>Derrière les Vins Brunin-Guillier, à 10 minutes du centre de Tournai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Maison+Dhondt+77+Grand+Route+7530+Gaurain-Ramecroix" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
 <div class="li2"><a data-wa hidden target="_blank" rel="noopener">WhatsApp : arrivées cubaines et nouveautés</a><a href="tel:+3269546139">+32 69 54 61 39</a><a href="mailto:cigares@vinsbrunin.com">cigares@vinsbrunin.com</a><a href="https://www.facebook.com/maisondhondt" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/jesaispourquoijevaischezdhondt" target="_blank" rel="noopener">Instagram</a></div></div></div></div>
-<div class="bord"><div><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui à Gaurain-Ramecroix, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div><img data-p="embleme" alt="Dhondt, depuis 1998"></div>
+<div class="bord"><div><h2>Une maison tournaisienne depuis 1998</h2><p>Fondée par Johan D'hondt au pied du Beffroi, puis installée sur la Grand-Place, la Maison vous reçoit aujourd'hui aux portes de la ville, chez les Vins Brunin-Guillier.</p><a class="btn l" href="https://www.maisondhondt.com/" target="_blank" rel="noopener">Aller sur maisondhondt.com</a></div><img data-p="embleme" alt="Dhondt, depuis 1998"></div>
 </section>
 </main>
 <script>/*INLINE*/</script>
@@ -257,7 +257,7 @@ poser()};
 const dire=(a,b)=>{$('s1').textContent=a;$('s2').textContent=b;$('s3').hidden=true};
 (async()=>{let D;
  if(APERCU)D=APERCU;else{
-  if(!CLE)return dire('Scannez le QR code','Ce catalogue s’ouvre avec le QR code disponible à la Maison Dhondt, 77 Grand Route à Gaurain-Ramecroix. '+txt+'.');
+  if(!CLE)return dire('Scannez le QR code','Ce catalogue s’ouvre avec le QR code disponible à la Maison Dhondt, 77 Grand Route, 7530 Gaurain-Ramecroix (Tournai). '+txt+'.');
   try{aes=await crypto.subtle.importKey('raw',b64(CLE),'AES-GCM',false,['decrypt']);D=JSON.parse(new TextDecoder().decode(await coffre('catalogue')))}
   catch(e){return e.message==='reseau'||e instanceof TypeError?dire('Pas de connexion','Vérifiez votre connexion internet, puis rechargez la page.'):dire('QR code expiré','Demandez le nouveau QR code au magasin.')}
   mem.set('cle',CLE);if(!location.hash.includes(CLE))history.replaceState(null,'','#'+pre+(vues.includes(fr[0])?fr[0]:'accueil'))}
