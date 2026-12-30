@@ -200,13 +200,18 @@ document.addEventListener('click',e=>{if(e.target.matches('[data-ferme]')||e.tar
 const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],se=[['9:30','12:30'],['14:00','18:00']],sa=[['9:30','12:30'],['14:00','18:30']],H=[[],[],se,se,se,se,sa];
 const mn=t=>{const[a,b]=t.split(':');return a*60+ +b},hh=t=>t.replace(':','h').replace('h00','h');
 const bx=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'})),jr=bx.getDay(),mi=bx.getHours()*60+bx.getMinutes();
-const now=H[jr].find(([a,b])=>mi>=mn(a)&&mi<mn(b));let txt;
+// Fermetures exceptionnelles (AAAA-MM-JJ) : annoncées sept jours avant, puis effacées d'elles-mêmes
+const FX=['2027-01-01'];
+const da=k=>new Date(bx.getFullYear(),bx.getMonth(),bx.getDate()+k),cle=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fx=k=>FX.includes(cle(da(k))),dit=k=>da(k).toLocaleDateString('fr-BE',{day:'numeric',month:'long'}).replace(/^1 /,'1er '),ho=k=>fx(k)?[]:H[(jr+k)%7],hj=ho(0);
+const now=hj.find(([a,b])=>mi>=mn(a)&&mi<mn(b));let txt;
 const jour=d=>H[d].map(x=>hh(x[0])+' à '+hh(x[1])).join(' et ');let etat;
 // Toujours les deux plages de la journée, pour qu'on ne croie pas le magasin fermé l'après-midi
-if(H[jr].length&&mi<mn(H[jr].at(-1)[1])){const pl=H[jr].find(([a])=>mn(a)>mi);etat=now?'Ouvert en ce moment':'Ouvert aujourd’hui, à partir de '+hh(pl[0]);txt='Aujourd’hui : '+jour(jr)}
-else{let k=1;while(!H[(jr+k)%7].length)k++;const d=(jr+k)%7;etat='Fermé pour le moment';txt=(k===1?'Demain':J[d])+' : '+jour(d)}
+if(hj.length&&mi<mn(hj.at(-1)[1])){const pl=hj.find(([a])=>mn(a)>mi);etat=now?'Ouvert en ce moment':'Ouvert aujourd’hui, à partir de '+hh(pl[0]);txt='Aujourd’hui : '+jour(jr)}
+else{let k=1;while(!ho(k).length)k++;const d=(jr+k)%7;etat=fx(0)?'Fermé aujourd’hui, '+dit(0):'Fermé pour le moment';txt=(k===1?'Demain':J[d])+' : '+jour(d)}
+for(let k=1;k<7;k++)if(fx(k))txt+='. Fermé le '+J[(jr+k)%7].toLowerCase()+' '+dit(k);
 $('etat').classList.toggle('non',!now);$('etat').querySelector('b').textContent=etat;$('etat').querySelector('span').textContent=txt;
-$('ho').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===jr?'auj':''}"><td>${J[d]}</td><td>${H[d].map(x=>hh(x[0])+' à '+hh(x[1])).join('<br>')||'Fermé'}</td></tr>`).join('');
+$('ho').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===jr?'auj':''}"><td>${J[d]}</td><td>${fx((d-jr+7)%7)?'Fermé le '+dit((d-jr+7)%7):H[d].map(x=>hh(x[0])+' à '+hh(x[1])).join('<br>')||'Fermé'}</td></tr>`).join('');
 
 const montrer=({cigares:C,accessoires:A,agenda:E,infos:I})=>{
 document.querySelectorAll('.maj').forEach(e=>e.textContent=I.maj);
