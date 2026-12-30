@@ -7,7 +7,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 act,cle,src=sys.argv[1:4]
 C=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','coffre')
 a=AESGCM(base64.urlsafe_b64decode(cle+'=='))
-N=('cigares','accessoires','agenda','infos')
+N=('cigares','accessoires','agenda','infos','pipes')
 if act=='fermer':
     os.makedirs(C,exist_ok=True)
     faits=set()

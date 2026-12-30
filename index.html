@@ -49,6 +49,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 <nav aria-label="Navigation principale">
 <a href="#accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a>
 <a href="#cigares"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 12.5h8M8 16h5"/></svg>Cigares</a>
+<a href="#pipe"><svg viewBox="0 0 24 24"><path d="M3 8h8v6a4 4 0 01-8 0zM11 15c4 0 4-7 10-7M10.500 16.500C16 17 16 10 21 10V8"/></svg>Pipe</a>
 <a href="#accessoires"><svg viewBox="0 0 24 24"><path d="M8 10h8v10H8zM8 13h8M12 10V8M12 8c-2-2 0-3 0-5 2 2 2 4 0 5z"/></svg>Accessoires</a>
 <a href="#agenda"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Agenda</a>
 <a href="#maison"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-11.500A7 7 0 005 9.500C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>La Maison</a>
@@ -76,7 +77,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 </style>
 <div class="hero"><div class="w"><div class="t">
 <h1>La civette de Tournai, dans votre poche</h1>
-<p>L'humidor, les accessoires et les soirées de la Maison, chez vous ou au comptoir.</p>
+<p>L'humidor, les pipes, les accessoires et les soirées de la Maison, chez vous ou au comptoir.</p>
 <div class="etat" id="etat"><i></i><p><b></b><span></span></p></div>
 <a class="btn l" href="#cigares">Entrer dans l'humidor</a>
 </div><div class="vit" id="vit"></div></div></div>
@@ -107,9 +108,18 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 <div class="pu" id="cp"></div>
 <div class="outils"><input id="cq" type="search" placeholder="Marque, nom ou format" aria-label="Rechercher"><select id="cm" aria-label="Marque"></select><select id="cf" aria-label="Force"><option value="">Toutes les forces</option><option value="2">Doux</option><option value="3">Moyen</option><option value="4">Fort</option></select><select id="cs" aria-label="Trier"><option value="m">De A à Z</option><option value="n">Nouveautés</option><option value="p">Prix croissant</option><option value="d">Prix décroissant</option></select></div>
 <p id="cn" aria-live="polite"></p><div class="gr" id="cl"></div><div class="plus"><button class="btn o" id="cplus">Afficher plus</button></div>
-<div class="barre" id="barre" hidden><span id="bn"></span><div class="rg"><button class="btn o" id="vider">Vider</button><button class="btn" id="montrer">Voir ma sélection</button></div></div>
+<div class="barre" hidden><span></span><div class="rg"><button class="btn o" data-vider>Vider</button><button class="btn" data-montrer>Voir ma sélection</button></div></div>
 <p class="note">Vente uniquement au magasin, aux personnes de 18 ans et plus. Prix en euros, TVA comprise, relevés le <span class="maj"></span> ; le prix en caisse fait foi. Fumer nuit gravement à la santé.</p></div>
-<dialog id="dd" aria-labelledby="dt"><div class="dem"><h2 id="dt">Ma sélection</h2><p>À montrer au comptoir&nbsp;: nous vous présentons ces cigares.</p><ul id="dl"></ul><button class="btn" data-ferme>Fermer</button></div></dialog>
+<dialog id="dd" aria-labelledby="dt"><div class="dem"><h2 id="dt">Ma sélection</h2><p>À montrer au comptoir&nbsp;: nous vous présentons ces articles.</p><ul id="dl"></ul><button class="btn" data-ferme>Fermer</button></div></dialog>
+</section>
+
+<section data-v="pipe">
+<div class="w page"><h1>Pipe</h1><p>Pipes, tabacs et accessoires disponibles au magasin. Touchez un article pour ouvrir sa fiche, ajoutez-le à votre sélection, puis montrez-la au comptoir.</p>
+<div class="pu" id="pc"></div>
+<div class="outils" id="po"><input id="pq" type="search" placeholder="Marque, nom ou tabac" aria-label="Rechercher dans l'univers de la pipe"><select id="pm" aria-label="Marque"></select><select id="ps" aria-label="Trier"><option value="">Par rayon</option><option value="p">Prix croissant</option><option value="d">Prix décroissant</option></select></div>
+<p id="pn" aria-live="polite"></p><div class="gr" id="pl"></div><div class="plus"><button class="btn o" id="pp">Afficher plus</button><a href="#accessoires" id="pw">Voir aussi les accessoires pipe de la boutique en ligne</a></div>
+<div class="barre" hidden><span></span><div class="rg"><button class="btn o" data-vider>Vider</button><button class="btn" data-montrer>Voir ma sélection</button></div></div>
+<p class="note">Vente du tabac uniquement au magasin, aux personnes de 18 ans et plus. Prix en euros, TVA comprise, relevés le <span class="maj"></span> ; le prix en caisse fait foi. Fumer nuit gravement à la santé.</p></div>
 </section>
 
 <section data-v="accessoires">
@@ -121,7 +131,7 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 .ca{display:grid;align-content:start;gap:4px;border:0;background:none;padding:0;text-align:left;width:100%}
 .ca span.im{background:transparent;aspect-ratio:1;display:block;margin-bottom:8px}.ca img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:9%;display:block}
 .ca b{font-weight:500;line-height:1.3}.ca small{font-size:15px;color:var(--gris)}.ca strong{font-weight:600;color:var(--laque);font-size:18px}
-#ao{margin-top:14px}@media(min-width:761px){#ao{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
+#ao,#po{margin-top:14px}@media(min-width:761px){#ao,#po{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
 /* Étagère : lumière LED en haut, tablette noire continue en bas */
 .ca span.im,.ca.cg span.im{background:linear-gradient(var(--lum),#f6eddd 38%,#e3d2b5);border:0;border-top:3px solid #000;border-bottom:7px solid #000;margin-bottom:12px;box-shadow:inset 1px 0 #0002}
 .ca b,.ca small,.ca strong{padding-inline:12px}.ca strong small{padding-inline:4px}
@@ -188,7 +198,7 @@ const url={};const photo=id=>APERCU?Promise.resolve(APERCU.cig[id]):url[id]??=co
 const vue=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;vue.unobserve(e.target);const u=await photo(e.target.dataset.p);if(u)e.target.src=u}),{rootMargin:'400px'});
 const poser=()=>document.querySelectorAll('img[data-p]:not([src])').forEach(i=>vue.observe(i));
 const img=i=>APERCU?.img[i]??'img/acc/'+i;
-const vues=['accueil','cigares','accessoires','agenda','maison'];
+const vues=['accueil','cigares','pipe','accessoires','agenda','maison'];
 const aller=()=>{const h=location.hash.slice(1).split('/').pop(),v=vues.includes(h)?h:'accueil';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -213,22 +223,23 @@ for(let k=1;k<7;k++)if(fx(k))txt+='. Fermé le '+J[(jr+k)%7].toLowerCase()+' '+d
 $('etat').classList.toggle('non',!now);$('etat').querySelector('b').textContent=etat;$('etat').querySelector('span').textContent=txt;
 $('ho').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===jr?'auj':''}"><td>${J[d]}</td><td>${fx((d-jr+7)%7)?'Fermé le '+dit((d-jr+7)%7):H[d].map(x=>hh(x[0])+' à '+hh(x[1])).join('<br>')||'Fermé'}</td></tr>`).join('');
 
-const montrer=({cigares:C,accessoires:A,agenda:E,infos:I})=>{
+const montrer=({cigares:C,accessoires:A,agenda:E,infos:I,pipes:PP=[]})=>{
 document.querySelectorAll('.maj').forEach(e=>e.textContent=I.maj);
 if(/^https:\/\/chat\.whatsapp\.com\//.test(I.whatsapp||'')){document.querySelectorAll('[data-wa]').forEach(a=>{a.href=I.whatsapp;a.hidden=false});$('wa').hidden=false}
-const par=Object.fromEntries(C.map(x=>[x.id,x]));let sel=new Set((mem.get('sel2')||[]).filter(i=>par[i]));
-const im=x=>x.i?`<img data-p="${x.id}" alt="">`:`<span class="vide">${esc(x.m)}</span>`;
+const par=Object.fromEntries([...C,...PP].map(x=>[x.id,x]));let sel=new Set((mem.get('sel2')||[]).filter(i=>par[i]));
+const im=x=>x.i?`<img data-p="${x.id}" alt="">`:`<span class="vide">${esc(x.m||x.g)}</span>`;
 const qt=x=>typeof x.q==='number'?(x.q>1?x.q+' pièces':''):x.q;
 const cc=x=>`<button class="ca cg" data-c="${x.id}" aria-label="${esc(x.m+' '+x.n)}${sel.has(x.id)?', coché':''}"><span class="im">${im(x)}</span><small>${esc(x.m)}</small><b>${esc(x.n)}</b><small>${esc([x.o,x.l&&x.c?x.l+' mm, cepo '+x.c:''].filter(Boolean).join(', '))}</small><strong>${eu(x.p)}${qt(x)?` <small>${qt(x)}</small>`:''}</strong></button>`;
+const cp=x=>`<button class="ca" data-c="${x.id}" aria-label="${esc((x.m+' '+x.n).trim())}${sel.has(x.id)?', coché':''}"><span class="im">${im(x)}</span>${x.m?`<small>${esc(x.m)}</small>`:''}<b>${esc(x.n)}</b>${x.w?`<small>${esc(x.w)}</small>`:''}<strong>${eu(x.p)}</strong></button>`;
 const ca=x=>`<button class="ca" data-u="${esc(x.u)}"><span class="im"><img loading="lazy" src="${img(x.i)}" alt=""></span><b>${esc(x.n)}</b>${x.b?`<small>${esc(x.b)}</small>`:''}<strong>${eu(x.p)}</strong></button>`;
 const fiche=(h,c)=>{$('fc').className='fi '+c;$('fc').innerHTML=h;document.body.append($('fd'));if(!$('fd').open)$('fd').showModal();$('fd').scrollTop=0;poser()};
 const FO=['','Très doux','Doux','Moyen','Fort','Très fort'];
-const ouvre=x=>{const L=[['Terroir',x.o],['Type',x.t],['Vitole',x.v],['Longueur',x.l&&x.l+' mm'],['Cepo',x.c&&x.c+(/^\d+$/.test(x.c)?` (${(x.c*.396875).toFixed(1).replace('.',',')} mm)`:'')],['Cape',x.ca],['Sous-cape',x.sc],['Tripe',x.tr],['Fabrication',x.h],['Durée',x.d&&'environ '+x.d],['Vendu par',qt(x)||'1 pièce']].filter(a=>a[1]);
- fiche(`<div class="im">${im(x)}</div><div class="tx"><div><p>${esc(x.m)}</p><h2>${esc(x.n)}</h2></div><div class="pr">${eu(x.p)}</div><table class="tk">${x.f?`<tr><td>Force</td><td><span class="fo">${[1,2,3,4,5].map(k=>`<i class="${k<=x.f?'p':''}"></i>`).join('')}</span>${FO[x.f]}</td></tr>`:''}${L.map(a=>`<tr><td>${a[0]}</td><td>${esc(a[1])}</td></tr>`).join('')}</table><button class="btn" data-s="${x.id}">${sel.has(x.id)?'Retirer de ma sélection':'Ajouter à ma sélection'}</button><button class="btn o" data-ferme>Fermer</button><p class="note" style="margin:0">${x.s?`Complété avec <a href="${esc(x.s)}" target="_blank" rel="noopener">cigares.com</a>. `:''}Fumer nuit gravement à la santé.</p></div>`,'cg')};
+const ouvre=x=>{const L=[['Terroir',x.o],['Type',x.t],['Vitole',x.v],['Longueur',x.l&&x.l+' mm'],['Cepo',x.c&&x.c+(/^\d+$/.test(x.c)?` (${(x.c*.396875).toFixed(1).replace('.',',')} mm)`:'')],['Cape',x.ca],['Sous-cape',x.sc],['Tripe',x.tr],['Fabrication',x.h],['Durée',x.d&&'environ '+x.d],['Rayon',x.g],['Contenance',x.w],['Coupe',x.cu],['Composition',x.co],['Arôme',x.ar],['Vendu par',x.g?'':qt(x)||'1 pièce']].filter(a=>a[1]);
+ fiche(`<div class="im">${im(x)}</div><div class="tx"><div>${x.m?`<p>${esc(x.m)}</p>`:''}<h2>${esc(x.n)}</h2></div><div class="pr">${eu(x.p)}</div><table class="tk">${x.f?`<tr><td>Force</td><td><span class="fo">${[1,2,3,4,5].map(k=>`<i class="${k<=x.f?'p':''}"></i>`).join('')}</span>${FO[x.f]}</td></tr>`:''}${L.map(a=>`<tr><td>${a[0]}</td><td>${esc(a[1])}</td></tr>`).join('')}</table><button class="btn" data-s="${x.id}">${sel.has(x.id)?'Retirer de ma sélection':'Ajouter à ma sélection'}</button><button class="btn o" data-ferme>Fermer</button><p class="note" style="margin:0">${x.s?`Complété avec <a href="${esc(x.s)}" target="_blank" rel="noopener">${esc(new URL(x.s).hostname.replace('www.',''))}</a>. `:''}${!x.g||x.g==='Tabacs à pipe'?'Fumer nuit gravement à la santé.':''}</p></div>`,x.g?'':'cg')};
 const ouvreA=x=>fiche(`<div class="im"><img src="${img(x.i)}" alt="${esc(x.n)}"></div><div class="tx"><h2>${esc(x.n)}</h2><p>${esc(x.b?x.b+', '+x.c.toLowerCase():x.c)}</p><div class="pr">${eu(x.p)}</div><a class="btn" href="https://www.maisondhondt.com/${encodeURI(x.u)}" target="_blank" rel="noopener">Voir dans la boutique en ligne</a><button class="btn o" data-ferme>Fermer</button></div>`,'');
 document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]');
  if(c){e.preventDefault();ouvre(par[c.dataset.c])}else if(u){e.preventDefault();ouvreA(A.find(y=>y.u===u.dataset.u))}
- else if(s){const i=+s.dataset.s;sel.has(i)?sel.delete(i):sel.add(i);s.textContent=sel.has(i)?'Retirer de ma sélection':'Ajouter à ma sélection';barre();cig()}});
+ else if(s){const i=+s.dataset.s;sel.has(i)?sel.delete(i):sel.add(i);s.textContent=sel.has(i)?'Retirer de ma sélection':'Ajouter à ma sélection';barre();cig();pip()}});
 // Accueil
 const neuf=C.filter(x=>x.nv).sort((a,b)=>b.nv-a.nv);
 $('rail').innerHTML=neuf.filter(x=>x.i).slice(0,16).map(cc).join('');$('rail2').innerHTML=A.slice(0,14).map(ca).join('');
@@ -244,11 +255,11 @@ const cig=()=>{puces('cp',T,ter);const q=nu($('cq').value).split(/\s+/),m=$('cm'
  if(s==='n')R.sort((a,b)=>(b.nv||0)-(a.nv||0));else if(s!=='m')R.sort((a,b)=>s==='p'?a.p-b.p:b.p-a.p);
  $('cn').textContent=R.length?R.length+(R.length>1?' références':' référence'):'Aucun cigare ne correspond. Essayez un autre mot ou un autre terroir.';
  $('cl').innerHTML=R.slice(0,nc).map(cc).join('');$('cplus').hidden=R.length<=nc;poser()};
-const barre=()=>{$('barre').hidden=!sel.size;$('bn').textContent=sel.size+(sel.size>1?' cigares sélectionnés':' cigare sélectionné');mem.set('sel2',[...sel])};
+const barre=()=>{document.querySelectorAll('.barre').forEach(b=>{b.hidden=!sel.size;b.firstElementChild.textContent=sel.size+(sel.size>1?' articles sélectionnés':' article sélectionné')});mem.set('sel2',[...sel])};
 $('cp').onclick=e=>{const b=e.target.closest('button');if(b){ter=b.textContent;nc=24;cig()}};
 ['cq','cm','cf','cs'].forEach(i=>$(i).addEventListener('input',()=>{nc=24;cig()}));$('cplus').onclick=()=>{nc+=24;cig()};
-$('vider').onclick=()=>{sel.clear();barre();cig()};
-$('montrer').onclick=()=>{$('dl').innerHTML=[...sel].map(i=>par[i]).map(x=>`<li><span>${esc(x.m)}, ${esc(x.n)}</span><span>${eu(x.p)}</span></li>`).join('');$('dd').showModal()};cig();barre();
+document.querySelectorAll('[data-vider]').forEach(b=>b.onclick=()=>{sel.clear();barre();cig();pip()});
+document.querySelectorAll('[data-montrer]').forEach(b=>b.onclick=()=>{document.body.append($('dd'));$('dl').innerHTML=[...sel].map(i=>par[i]).map(x=>`<li><span>${esc([x.m,x.n,x.w].filter(Boolean).join(', '))}</span><span>${eu(x.p)}</span></li>`).join('');$('dd').showModal()});cig();
 // Accessoires
 const cats=['Tout',...new Set(A.map(x=>x.c))];let cat='Tout',nb=24;$('am').innerHTML=opts(A.map(x=>x.b),'Toutes les marques');
 const acc=()=>{puces('ac',cats,cat);const q=nu($('aq').value).split(/\s+/),m=$('am').value,s=$('as').value;
@@ -257,6 +268,15 @@ const acc=()=>{puces('ac',cats,cat);const q=nu($('aq').value).split(/\s+/),m=$('
  $('ag').innerHTML=R.slice(0,nb).map(ca).join('');$('ap').hidden=R.length<=nb};
 $('ac').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.textContent;nb=24;acc()}};
 ['aq','am','as'].forEach(i=>$(i).addEventListener('input',()=>{nb=24;acc()}));$('ap').onclick=()=>{nb+=24;acc()};acc();
+// Pipe
+const rayons=['Tout',...new Set(PP.map(x=>x.g))];let ray='Tout',np=24;$('pm').innerHTML=opts(PP.map(x=>x.m),'Toutes les marques');
+const pip=()=>{puces('pc',rayons,ray);const q=nu($('pq').value).split(/\s+/),m=$('pm').value,s=$('ps').value;
+ const R=PP.filter(x=>(ray==='Tout'||x.g===ray)&&(!m||x.m===m)&&q.every(w=>nu([x.m,x.n,x.g,x.co,x.ar,x.cu].join(' ')).includes(w)));if(s)R.sort((a,b)=>s==='p'?a.p-b.p:b.p-a.p);
+ $('pn').textContent=R.length?R.length+(R.length>1?' articles':' article'):'Aucun article ne correspond. Essayez un autre mot ou un autre rayon.';
+ $('pl').innerHTML=R.slice(0,np).map(cp).join('');$('pp').hidden=R.length<=np;poser()};
+$('pc').onclick=e=>{const b=e.target.closest('button');if(b){ray=b.textContent;np=24;pip()}};
+['pq','pm','ps'].forEach(i=>$(i).addEventListener('input',()=>{np=24;pip()}));$('pp').onclick=()=>{np+=24;pip()};pip();barre();
+$('pw').addEventListener('click',()=>{cat='Pipe';nb=24;acc()});
 // Agenda
 const loc=d=>{const[a,b,c]=d.split('-');return new Date(a,b-1,c)},auj=new Date(bx.getFullYear(),bx.getMonth(),bx.getDate());
 const EV=E.evenements.filter(e=>loc(e.date)>=auj).sort((a,b)=>a.date<b.date?-1:1),fd=(d,o)=>loc(d).toLocaleDateString('fr-BE',o);
@@ -277,7 +297,7 @@ const dire=(a,b)=>{$('s1').textContent=a;$('s2').textContent=b;$('s3').hidden=tr
   mem.set('cle',CLE);if(!location.hash.includes(CLE))history.replaceState(null,'','#'+pre+(vues.includes(fr[0])?fr[0]:'accueil'))}
  const entrer=()=>{montrer(D);$('seuil').remove();document.body.classList.remove('ferme');aller()};
  if(mem.get('18'))return entrer();
- $('s1').textContent='Avez-vous 18 ans ?';$('s2').textContent='Ce catalogue présente des cigares, réservés aux adultes. Fumer nuit gravement à la santé.';$('s3').hidden=false;$('oui').onclick=()=>{mem.set('18',1);entrer()};
+ $('s1').textContent='Avez-vous 18 ans ?';$('s2').textContent='Ce catalogue présente des cigares et du tabac, réservés aux adultes. Fumer nuit gravement à la santé.';$('s3').hidden=false;$('oui').onclick=()=>{mem.set('18',1);entrer()};
 })();
 if('serviceWorker'in navigator&&!APERCU)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
