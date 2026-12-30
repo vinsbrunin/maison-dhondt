@@ -61,7 +61,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding-right:0;max-width:none;padding-left:max(20px,calc((100vw - 1240px)/2 + 20px))}
 .hero .t{padding:clamp(36px,7vw,96px) 32px clamp(36px,7vw,88px) 0;display:grid;gap:22px;align-content:center;justify-items:start}
 .hero p{font-size:19px;color:#e9dcc6}
-.etat{display:flex;gap:10px;align-items:center;font-size:17px;color:#fff}.etat i{width:10px;height:10px;border-radius:50%;background:var(--laiton)}.etat.non i{background:none;border:2px solid var(--laiton)}
+.etat{display:flex;gap:12px;align-items:flex-start;color:#fff}.hero .etat p{font-size:18px;color:#fff}.etat b{display:block;font-weight:600}.etat i{flex:none;margin-top:9px;width:10px;height:10px;border-radius:50%;background:var(--laiton)}.etat.non i{background:none;border:2px solid var(--laiton)}
 .vit{position:relative;min-height:min(74vh,640px)}.vit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
 @media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);padding:0}.hero .t{padding:34px 20px 30px}.vit{min-height:0;aspect-ratio:772/550}}
 .nv{padding-block:56px}.tete{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
@@ -77,7 +77,7 @@ body.ferme{overflow:hidden}body.ferme>header,body.ferme>main{visibility:hidden}
 <div class="hero"><div class="w"><div class="t">
 <h1>La civette de Tournai, dans votre poche</h1>
 <p>L'humidor, les accessoires et les soirées de la Maison, chez vous ou au comptoir.</p>
-<div class="etat" id="etat"><i></i><span></span></div>
+<div class="etat" id="etat"><i></i><p><b></b><span></span></p></div>
 <a class="btn l" href="#cigares">Entrer dans l'humidor</a>
 </div><div class="vit" id="vit"></div></div></div>
 <div class="nv w"><div class="tete"><h2>Nouvelles arrivées</h2><div class="fl"><button id="gauche" aria-label="Précédent">‹</button><button id="droite" aria-label="Suivant">›</button></div></div><div class="rail" id="rail" tabindex="0" aria-label="Nouveaux cigares"></div></div>
@@ -201,8 +201,11 @@ const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],se=[
 const mn=t=>{const[a,b]=t.split(':');return a*60+ +b},hh=t=>t.replace(':','h').replace('h00','h');
 const bx=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'})),jr=bx.getDay(),mi=bx.getHours()*60+bx.getMinutes();
 const now=H[jr].find(([a,b])=>mi>=mn(a)&&mi<mn(b));let txt;
-if(now)txt='Ouvert, jusqu’à '+hh(now[1]);else{for(let k=0;k<8;k++){const d=(jr+k)%7,s=H[d].find(([a])=>k||mn(a)>mi);if(s){txt='Fermé, ouvre '+(k===0?'aujourd’hui':k===1?'demain':J[d].toLowerCase())+' à '+hh(s[0]);break}}}
-$('etat').classList.toggle('non',!now);$('etat').lastElementChild.textContent=txt;
+const jour=d=>H[d].map(x=>hh(x[0])+' à '+hh(x[1])).join(' et ');let etat;
+// Toujours les deux plages de la journée, pour qu'on ne croie pas le magasin fermé l'après-midi
+if(H[jr].length&&mi<mn(H[jr].at(-1)[1])){const pl=H[jr].find(([a])=>mn(a)>mi);etat=now?'Ouvert en ce moment':'Ouvert aujourd’hui, à partir de '+hh(pl[0]);txt='Aujourd’hui : '+jour(jr)}
+else{let k=1;while(!H[(jr+k)%7].length)k++;const d=(jr+k)%7;etat='Fermé pour le moment';txt=(k===1?'Demain':J[d])+' : '+jour(d)}
+$('etat').classList.toggle('non',!now);$('etat').querySelector('b').textContent=etat;$('etat').querySelector('span').textContent=txt;
 $('ho').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===jr?'auj':''}"><td>${J[d]}</td><td>${H[d].map(x=>hh(x[0])+' à '+hh(x[1])).join('<br>')||'Fermé'}</td></tr>`).join('');
 
 const montrer=({cigares:C,accessoires:A,agenda:E,infos:I})=>{
