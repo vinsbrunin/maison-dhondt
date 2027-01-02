@@ -125,6 +125,7 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 <section data-v="accessoires">
 <style>
 .pu{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:none}
+.ou{gap:0}.ou button{flex:1 1 0!important;max-width:280px;font-weight:600;padding:6px 10px!important}.ou button+button{border-left:0!important}
 .pu button{flex:none;min-height:46px;padding:6px 18px;border:1px solid #000;background:none}.pu button[aria-pressed=true]{background:var(--laque);border-color:var(--laque);color:#fff}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 0;margin-top:22px}
 @media(max-width:560px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}}
@@ -144,10 +145,13 @@ dialog{border:0;padding:0;width:min(860px,calc(100vw - 24px));max-height:92dvh;c
 .fi .tx{padding:28px 24px;display:grid;gap:14px;align-content:center}.fi h2{font-size:28px}.fi .pr{font:400 32px/1 Josefin,sans-serif;color:var(--laque)}
 @media(max-width:600px){.fi{grid-template-columns:minmax(0,1fr)}.fi .im{aspect-ratio:4/3}.fi.cg .im{min-height:0;height:300px;border-bottom:7px solid #000}}
 </style>
-<div class="w page"><h1>Accessoires</h1><p>Briquets, coupe-cigares, étuis et humidors, à voir au magasin ou à commander dans la boutique en ligne.</p>
-<div class="pu" id="ac"></div>
+<div class="w page"><h1>Accessoires</h1><p>Humidors, briquets, coupe-cigares et étuis : ce qui est au magasin aujourd'hui, et tout le choix de la boutique en ligne.</p>
+<div class="pu ou" id="ax"></div>
+<div class="pu" id="ac" style="padding-top:10px"></div>
 <div class="outils" id="ao"><input id="aq" type="search" placeholder="Rechercher un accessoire" aria-label="Rechercher un accessoire"><select id="am" aria-label="Marque"></select><select id="as" aria-label="Trier"><option value="o">Nouveautés</option><option value="p">Prix croissant</option><option value="d">Prix décroissant</option></select></div>
-<p id="an" aria-live="polite"></p><div class="gr" id="ag"></div><div class="plus"><button class="btn o" id="ap">Afficher plus</button><p class="note" style="margin:0">Prix relevés dans la boutique en ligne le <span class="maj"></span>.</p></div></div>
+<p id="an" aria-live="polite"></p><div class="gr" id="ag"></div><div class="plus"><button class="btn o" id="ap">Afficher plus</button></div>
+<div class="barre" hidden><span></span><div class="rg"><button class="btn o" data-vider>Vider</button><button class="btn" data-montrer>Voir ma sélection</button></div></div>
+<p class="note"><span id="ay"></span> Prix en euros, TVA comprise, relevés le <span class="maj"></span> ; le prix en caisse fait foi.</p></div>
 <dialog id="fd" aria-label="Détail de l'accessoire"><div class="fi" id="fc"></div></dialog>
 </section>
 
@@ -223,10 +227,10 @@ for(let k=1;k<7;k++)if(fx(k))txt+='. Fermé le '+J[(jr+k)%7].toLowerCase()+' '+d
 $('etat').classList.toggle('non',!now);$('etat').querySelector('b').textContent=etat;$('etat').querySelector('span').textContent=txt;
 $('ho').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===jr?'auj':''}"><td>${J[d]}</td><td>${fx((d-jr+7)%7)?'Fermé le '+dit((d-jr+7)%7):H[d].map(x=>hh(x[0])+' à '+hh(x[1])).join('<br>')||'Fermé'}</td></tr>`).join('');
 
-const montrer=({cigares:C,accessoires:A,agenda:E,infos:I,pipes:PP=[]})=>{
+const montrer=({cigares:C,accessoires:A,agenda:E,infos:I,pipes:PP=[],magasin:MG=[]})=>{
 document.querySelectorAll('.maj').forEach(e=>e.textContent=I.maj);
 if(/^https:\/\/chat\.whatsapp\.com\//.test(I.whatsapp||'')){document.querySelectorAll('[data-wa]').forEach(a=>{a.href=I.whatsapp;a.hidden=false});$('wa').hidden=false}
-const par=Object.fromEntries([...C,...PP].map(x=>[x.id,x]));let sel=new Set((mem.get('sel2')||[]).filter(i=>par[i]));
+const par=Object.fromEntries([...C,...PP,...MG].map(x=>[x.id,x]));let sel=new Set((mem.get('sel2')||[]).filter(i=>par[i]));
 const im=x=>x.i?`<img data-p="${x.id}" alt="">`:`<span class="vide">${esc(x.m||x.g)}</span>`;
 const qt=x=>typeof x.q==='number'?(x.q>1?x.q+' pièces':''):x.q;
 const cc=x=>`<button class="ca cg" data-c="${x.id}" aria-label="${esc(x.m+' '+x.n)}${sel.has(x.id)?', coché':''}"><span class="im">${im(x)}</span><small>${esc(x.m)}</small><b>${esc(x.n)}</b><small>${esc([x.o,x.l&&x.c?x.l+' mm, cepo '+x.c:''].filter(Boolean).join(', '))}</small><strong>${eu(x.p)}${qt(x)?` <small>${qt(x)}</small>`:''}</strong></button>`;
@@ -242,7 +246,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),u=e.t
  else if(s){const i=+s.dataset.s;sel.has(i)?sel.delete(i):sel.add(i);s.textContent=sel.has(i)?'Retirer de ma sélection':'Ajouter à ma sélection';barre();cig();pip()}});
 // Accueil
 const neuf=C.filter(x=>x.nv).sort((a,b)=>b.nv-a.nv);
-$('rail').innerHTML=neuf.filter(x=>x.i).slice(0,16).map(cc).join('');$('rail2').innerHTML=A.slice(0,14).map(ca).join('');
+$('rail').innerHTML=neuf.filter(x=>x.i).slice(0,16).map(cc).join('');$('rail2').innerHTML=MG.length?MG.filter(x=>x.i).slice(0,14).map(cp).join(''):A.slice(0,14).map(ca).join('');
 $('vit').innerHTML='<img data-p="comptoir" alt="Le comptoir de la Maison Dhondt">';
 const pas=s=>$('rail').scrollBy({left:s*$('rail').clientWidth*.8,behavior:'smooth'});$('gauche').onclick=()=>pas(-1);$('droite').onclick=()=>pas(1);
 const opts=(a,t)=>`<option value="">${t}</option>`+[...new Set(a)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')).map(x=>`<option>${esc(x)}</option>`).join('');
@@ -261,11 +265,17 @@ $('cp').onclick=e=>{const b=e.target.closest('button');if(b){ter=b.textContent;n
 document.querySelectorAll('[data-vider]').forEach(b=>b.onclick=()=>{sel.clear();barre();cig();pip()});
 document.querySelectorAll('[data-montrer]').forEach(b=>b.onclick=()=>{document.body.append($('dd'));$('dl').innerHTML=[...sel].map(i=>par[i]).map(x=>`<li><span>${esc([x.m,x.n,x.w].filter(Boolean).join(', '))}</span><span>${eu(x.p)}</span></li>`).join('');$('dd').showModal()});cig();
 // Accessoires
-const cats=['Tout',...new Set(A.map(x=>x.c))];let cat='Tout',nb=24;$('am').innerHTML=opts(A.map(x=>x.b),'Toutes les marques');
-const acc=()=>{puces('ac',cats,cat);const q=nu($('aq').value).split(/\s+/),m=$('am').value,s=$('as').value;
- const R=A.filter(x=>(cat==='Tout'||x.c===cat)&&(!m||x.b===m)&&q.every(w=>nu(x.n+' '+x.b).includes(w)));if(s!=='o')R.sort((a,b)=>s==='p'?a.p-b.p:b.p-a.p);
- $('an').textContent=R.length?R.length+(R.length>1?' articles':' article'):'Aucun article ne correspond. Essayez un autre mot ou une autre catégorie.';
- $('ag').innerHTML=R.slice(0,nb).map(ca).join('');$('ap').hidden=R.length<=nb};
+const MAG='Au magasin',WEB='Boutique en ligne',ordre=['Humidors','Briquets','Coupe-cigares','Étuis','Cendriers','Entretien','Gaz et allumettes','Repose-cigares','Pipe','Divers'];
+const SM=[...MG.map(x=>({x,c:x.g,b:x.m,n:x.n,p:x.p})),...PP.filter(x=>x.g!=='Pipes'&&x.g!=='Tabacs à pipe').map(x=>({x,c:'Pipe',b:x.m,n:x.n,p:x.p}))];
+let mode=SM.length?MAG:WEB,cat='Tout',nb=24;const src=()=>mode===MAG?SM:A;
+const marques=()=>$('am').innerHTML=opts(src().map(x=>x.b),'Toutes les marques');marques();
+const acc=()=>{puces('ax',[MAG,WEB],mode);puces('ac',['Tout',...ordre.filter(c=>src().some(x=>x.c===c))],cat);const q=nu($('aq').value).split(/\s+/),m=$('am').value,s=$('as').value;
+ const R=src().filter(x=>(cat==='Tout'||x.c===cat)&&(!m||x.b===m)&&q.every(w=>nu(x.n+' '+x.b+' '+x.c).includes(w)));if(s!=='o')R.sort((a,b)=>s==='p'?a.p-b.p:b.p-a.p);
+ $('an').textContent=R.length?R.length+(R.length>1?' articles':' article'):'Aucun article ne correspond. Essayez un autre mot, une autre catégorie ou '+(mode===MAG?'la boutique en ligne.':'le magasin.');
+ $('ay').textContent=mode===MAG?'Articles disponibles à la Maison Dhondt.':'Articles à commander sur maisondhondt.com.';
+ $('ag').innerHTML=R.slice(0,nb).map(x=>x.x?cp(x.x):ca(x)).join('');$('ap').hidden=R.length<=nb;poser()};
+const vers=(m,c)=>{mode=m;cat=c;nb=24;marques();acc()};
+$('ax').onclick=e=>{const b=e.target.closest('button');if(b)vers(b.textContent,'Tout')};
 $('ac').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.textContent;nb=24;acc()}};
 ['aq','am','as'].forEach(i=>$(i).addEventListener('input',()=>{nb=24;acc()}));$('ap').onclick=()=>{nb+=24;acc()};acc();
 // Pipe
@@ -276,7 +286,7 @@ const pip=()=>{puces('pc',rayons,ray);const q=nu($('pq').value).split(/\s+/),m=$
  $('pl').innerHTML=R.slice(0,np).map(cp).join('');$('pp').hidden=R.length<=np;poser()};
 $('pc').onclick=e=>{const b=e.target.closest('button');if(b){ray=b.textContent;np=24;pip()}};
 ['pq','pm','ps'].forEach(i=>$(i).addEventListener('input',()=>{np=24;pip()}));$('pp').onclick=()=>{np+=24;pip()};pip();barre();
-$('pw').addEventListener('click',()=>{cat='Pipe';nb=24;acc()});
+$('pw').addEventListener('click',()=>vers(WEB,'Pipe'));
 // Agenda
 const loc=d=>{const[a,b,c]=d.split('-');return new Date(a,b-1,c)},auj=new Date(bx.getFullYear(),bx.getMonth(),bx.getDate());
 const EV=E.evenements.filter(e=>loc(e.date)>=auj).sort((a,b)=>a.date<b.date?-1:1),fd=(d,o)=>loc(d).toLocaleDateString('fr-BE',o);
